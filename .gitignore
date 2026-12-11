@@ -1,0 +1,4 @@
+venv/
+.venv/
+air_quality.csv
+__pycache__/
