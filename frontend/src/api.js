@@ -1,7 +1,7 @@
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
-// Fetch city-wise air quality data from FastAPI
+// Fetch city-wise air quality data
 export async function getCities() {
   try {
     const response = await fetch(`${API_URL}/api/cities`);
@@ -17,7 +17,7 @@ export async function getCities() {
   }
 }
 
-// Fetch historical pollution data for a selected city
+// Fetch historical pollution data
 export async function getCityHistory(city, days = 7) {
   try {
     const response = await fetch(
@@ -29,21 +29,26 @@ export async function getCityHistory(city, days = 7) {
     }
 
     return await response.json();
-
   } catch (error) {
     console.error("Historical API error:", error);
     throw error;
   }
 }
 
+// Fetch analytics data
 export async function getAnalytics(days = 7) {
-  const response = await fetch(
-    `http://127.0.0.1:8000/api/analytics?days=${days}`
-  );
+  try {
+    const response = await fetch(
+      `${API_URL}/api/analytics?days=${days}`
+    );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch analytics");
+    if (!response.ok) {
+      throw new Error("Failed to fetch analytics");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Analytics API error:", error);
+    throw error;
   }
-
-  return await response.json();
 }
