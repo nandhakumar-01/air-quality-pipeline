@@ -5,8 +5,8 @@ conn = psycopg2.connect(
     host="localhost",
     port=5432,
     dbname="airquality",
-    user="admin",
-    password="admin",
+    user="Nandha",
+    password="123456789",
 )
 cur = conn.cursor()
 

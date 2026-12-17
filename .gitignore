@@ -1,4 +1,11 @@
-venv/
 .venv/
+.venv-1/
+venv/
+.env
 air_quality.csv
 __pycache__/
+
+.vscode/
+
+airflow/logs/
+airflow/config/
